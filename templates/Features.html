@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Features | StockPredict AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(
+rgba(0,0,0,0.75),
+rgba(0,0,0,0.85)
+),
+url('https://images.unsplash.com/photo-1642790106117-e829e14a795f?q=80&w=1920&auto=format&fit=crop');
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:20px 8%;
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(15px);
+
+position:sticky;
+top:0;
+z-index:1000;
+
+border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.logo{
+
+font-size:32px;
+font-weight:700;
+color:#00c6ff;
+}
+
+.nav-links{
+
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+
+text-decoration:none;
+color:white;
+transition:.3s;
+font-weight:500;
+}
+
+.nav-links a:hover{
+
+color:#00c6ff;
+}
+
+/* HERO SECTION */
+
+.hero{
+
+min-height:60vh;
+
+display:flex;
+flex-direction:column;
+
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+padding:50px 20px;
+
+animation:fadeUp 1s ease;
+}
+
+.hero h1{
+
+font-size:70px;
+margin-bottom:20px;
+
+background:linear-gradient(
+90deg,
+#00c6ff,
+#4facfe
+);
+
+background-clip:text;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+
+max-width:850px;
+line-height:1.8;
+
+font-size:20px;
+
+color:#ddd;
+}
+
+/* FEATURES GRID */
+
+.features{
+
+max-width:1400px;
+
+margin:auto;
+
+padding:40px;
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(300px,1fr));
+
+gap:30px;
+}
+
+.feature-card{
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(15px);
+
+border-radius:25px;
+
+padding:35px;
+
+text-align:center;
+
+transition:.4s;
+
+position:relative;
+
+overflow:hidden;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.3);
+}
+
+.feature-card::before{
+
+content:"";
+
+position:absolute;
+
+width:150px;
+height:150px;
+
+background:
+rgba(0,198,255,.15);
+
+border-radius:50%;
+
+top:-50px;
+right:-50px;
+
+transition:.5s;
+}
+
+.feature-card:hover::before{
+
+transform:scale(2);
+}
+
+.feature-card:hover{
+
+transform:
+translateY(-10px);
+
+box-shadow:
+0 15px 35px rgba(0,198,255,.3);
+}
+
+.icon{
+
+font-size:60px;
+margin-bottom:20px;
+}
+
+.feature-card h3{
+
+font-size:26px;
+margin-bottom:15px;
+
+color:#00c6ff;
+}
+
+.feature-card p{
+
+color:#ddd;
+
+line-height:1.7;
+}
+
+/* STATS SECTION */
+
+.stats{
+
+max-width:1300px;
+
+margin:auto;
+
+padding:40px;
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:25px;
+}
+
+.stat{
+
+background:rgba(255,255,255,.08);
+
+padding:30px;
+
+border-radius:25px;
+
+text-align:center;
+
+backdrop-filter:blur(12px);
+
+transition:.4s;
+}
+
+.stat:hover{
+
+transform:translateY(-8px);
+}
+
+.stat h2{
+
+font-size:45px;
+
+color:#00c6ff;
+
+margin-bottom:10px;
+}
+
+.stat p{
+
+color:#ddd;
+}
+
+/* CTA */
+
+.cta{
+
+padding:80px 20px;
+
+text-align:center;
+}
+
+.cta h2{
+
+font-size:50px;
+margin-bottom:20px;
+}
+
+.cta p{
+
+color:#ddd;
+
+max-width:800px;
+margin:auto;
+
+line-height:1.8;
+}
+
+.cta button{
+
+margin-top:30px;
+
+padding:16px 40px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+background:
+linear-gradient(
+45deg,
+#00c6ff,
+#0072ff
+);
+
+color:white;
+
+transition:.4s;
+}
+
+.cta button:hover{
+
+transform:scale(1.08);
+
+box-shadow:
+0 10px 25px rgba(0,114,255,.5);
+}
+
+/* FOOTER */
+
+.footer{
+
+text-align:center;
+
+padding:25px;
+
+color:#ccc;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero h1{
+
+font-size:45px;
+}
+
+.hero p{
+
+font-size:16px;
+}
+
+.navbar{
+
+flex-direction:column;
+gap:15px;
+}
+
+.nav-links{
+
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.cta h2{
+
+font-size:35px;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">
+StockPredict AI
+</div>
+
+<div class="nav-links">
+
+<a href="/home">Home</a>
+<a href="/dashboard">Dashboard</a>
+<a href="/prediction">Prediction</a>
+<a href="/analytics">Analytics</a>
+<a href="/features">Features</a>
+<a href="/about">About</a>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Powerful Features</h1>
+
+<p>
+
+Discover advanced AI-driven stock market prediction
+features designed to help investors analyze trends,
+forecast prices, and make smarter investment decisions.
+
+</p>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+<div class="feature-card">
+<div class="icon">🤖</div>
+<h3>AI Prediction</h3>
+<p>Advanced AI algorithms predict future stock prices with high accuracy.</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">📈</div>
+<h3>LSTM Model</h3>
+<p>Deep Learning LSTM model for long-term stock forecasting.</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">⚡</div>
+<h3>RNN Analysis</h3>
+<p>Real-time prediction using Recurrent Neural Networks.</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">📊</div>
+<h3>Interactive Charts</h3>
+<p>Dynamic stock charts with real-time visualization.</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">🔒</div>
+<h3>Secure Login</h3>
+<p>Protected authentication system for user data security.</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">📉</div>
+<h3>Market Trends</h3>
+<p>Analyze stock trends and market movements instantly.</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">🎯</div>
+<h3>High Accuracy</h3>
+<p>Prediction models achieving up to 95% forecast accuracy.</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">📋</div>
+<h3>Analytics Dashboard</h3>
+<p>Detailed reports, insights, and stock performance tracking.</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">📱</div>
+<h3>Responsive Design</h3>
+<p>Works seamlessly across desktops, tablets, and mobiles.</p>
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+
+<div class="stat">
+<h2 id="users">0</h2>
+<p>Active Users</p>
+</div>
+
+<div class="stat">
+<h2 id="predictions">0</h2>
+<p>Predictions Made</p>
+</div>
+
+<div class="stat">
+<h2 id="accuracy">0</h2>
+<p>Accuracy %</p>
+</div>
+
+<div class="stat">
+<h2 id="companies">0</h2>
+<p>Companies Covered</p>
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+<h2>Start Predicting Smarter</h2>
+
+<p>
+
+Use the power of Artificial Intelligence and Deep Learning
+to make better stock market decisions and maximize your investment potential.
+
+</p>
+
+<button>
+Explore Predictions
+</button>
+
+</section>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+© 2026 StockPredict AI | Intelligent Stock Forecasting Platform
+
+</div>
+
+<script>
+
+/* Animated Counters */
+
+function counter(id,start,end,speed){
+
+let obj=document.getElementById(id);
+
+let current=start;
+
+let increment=end/100;
+
+let timer=setInterval(()=>{
+
+current+=increment;
+
+if(current>=end){
+
+current=end;
+clearInterval(timer);
+}
+
+obj.innerText=Math.floor(current);
+
+},speed);
+
+}
+
+counter("users",0,2500,15);
+counter("predictions",0,15000,10);
+counter("accuracy",0,95,20);
+counter("companies",0,500,15);
+
+</script>
+
+</body>
+</html>

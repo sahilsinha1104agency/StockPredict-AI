@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup | StockPredict AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+GLOBAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+    135deg,
+    #020617,
+    #0f172a,
+    #1e293b
+    );
+
+    position:relative;
+}
+
+/* =========================
+FLOATING CIRCLES
+========================= */
+
+.circle{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:rgba(56,189,248,.1);
+
+    animation:float 8s infinite ease-in-out;
+}
+
+.circle1{
+
+    width:250px;
+    height:250px;
+
+    top:5%;
+    left:5%;
+}
+
+.circle2{
+
+    width:180px;
+    height:180px;
+
+    bottom:10%;
+    right:10%;
+
+    animation-duration:10s;
+}
+
+.circle3{
+
+    width:120px;
+    height:120px;
+
+    top:65%;
+    left:20%;
+
+    animation-duration:12s;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-30px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+SIGNUP BOX
+========================= */
+
+.container{
+
+    width:450px;
+
+    padding:45px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:0 10px 40px rgba(0,0,0,.4);
+
+    text-align:center;
+
+    animation:fadeUp 1s ease;
+
+    z-index:100;
+}
+
+/* TITLE */
+
+.container h1{
+
+    font-size:40px;
+
+    color:#38bdf8;
+
+    margin-bottom:10px;
+}
+
+.container p{
+
+    color:#cbd5e1;
+
+    margin-bottom:25px;
+}
+
+/* INPUTS */
+
+input{
+
+    width:100%;
+
+    padding:16px;
+
+    margin-top:18px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    font-size:15px;
+
+    transition:.4s;
+}
+
+input::placeholder{
+
+    color:#cbd5e1;
+}
+
+input:focus{
+
+    border:1px solid #38bdf8;
+
+    background:rgba(255,255,255,.12);
+
+    transform:scale(1.03);
+
+    box-shadow:0 0 20px rgba(56,189,248,.3);
+}
+
+/* BUTTON */
+
+button{
+
+    width:100%;
+
+    padding:16px;
+
+    margin-top:30px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:
+    linear-gradient(
+    45deg,
+    #06b6d4,
+    #2563eb
+    );
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.4s;
+}
+
+button:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 10px 30px rgba(37,99,235,.5);
+}
+
+/* LOGIN LINK */
+
+.link{
+
+    margin-top:25px;
+
+    color:#cbd5e1;
+}
+
+.link a{
+
+    color:#38bdf8;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:.4s;
+}
+
+.link a:hover{
+
+    color:white;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+    .container{
+
+        width:90%;
+
+        padding:35px 25px;
+    }
+
+    .container h1{
+
+        font-size:32px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+<div class="container">
+
+    <h1>Create Account</h1>
+
+    <p>Join StockPredict AI and start predicting stock prices.</p>
+
+  <form method="POST">
+
+<input type="text"
+name="name"
+placeholder="Full Name"
+required>
+
+<input type="email"
+name="email"
+placeholder="Email Address"
+required>
+
+<input type="password"
+name="password"
+placeholder="Password"
+required>
+
+<input type="password"
+name="confirm_password"
+placeholder="Confirm Password"
+required>
+
+<button type="submit">
+Create Account
+</button>
+
+</form>
+
+    <div class="link">
+
+        Already have an account?
+
+        <a href="/login">
+            Login
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
